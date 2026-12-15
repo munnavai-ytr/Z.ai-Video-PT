@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:ffmpeg_kit_flutter_new/ffmpeg_kit.dart';
 import 'package:ffmpeg_kit_flutter_new/return_code.dart';
 
-import '../models/scene.dart';
 import '../models/video_project.dart';
 import 'card_renderer.dart';
 import 'tts_service.dart';
@@ -53,7 +52,7 @@ class RenderService {
         'pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1" '
         '"$clipPath"',
       );
-      concatPaths.writeAscii('file \'$clipPath\'\n');
+      concatPaths.write('file \'$clipPath\'\n');
     }
 
     // concat + faststart so streaming share-sheets start instantly

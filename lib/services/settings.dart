@@ -1,7 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
-
-import 'package:path_provider/path_provider.dart';
 
 /// Everything user-configurable: language, Gemini key (BYOK — stays on the
 /// phone), voice params. Persisted via SharedPreferences by AppController.

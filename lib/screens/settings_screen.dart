@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../core/app_theme.dart';
-import '../core/strings.dart';
 import '../state/app_controller.dart';
 import '../widgets/dark_card.dart';
 

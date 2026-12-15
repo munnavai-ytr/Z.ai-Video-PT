@@ -32,6 +32,8 @@ jobs:
           cp android/app/src/main/AndroidManifest.xml /tmp/manifest_keep.xml
           flutter create --platforms=android --project-name vidmaker .
           cp /tmp/manifest_keep.xml android/app/src/main/AndroidManifest.xml
+          # flutter create drops a stale widget_test.dart referencing MyApp — ours has no MyApp
+          rm -f test/widget_test.dart
           # ffmpeg_kit needs minSdk 24; flutter defaults to 21.
           # Newer Flutter emits build.gradle.kts, older build.gradle — patch either.
           for g in android/app/build.gradle android/app/build.gradle.kts; do

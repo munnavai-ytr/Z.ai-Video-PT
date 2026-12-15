@@ -91,10 +91,10 @@ class HomeScreen extends StatelessWidget {
                               title: Text(s.confirmDel),
                               actions: [
                                 TextButton(
-                                    onPressed: () => Navigator.pop(false),
+                                    onPressed: () => Navigator.pop(context, false),
                                     child: Text(s.ccl)),
                                 TextButton(
-                                    onPressed: () => Navigator.pop(true),
+                                    onPressed: () => Navigator.pop(context, true),
                                     child: Text(s.del)),
                               ],
                             ),

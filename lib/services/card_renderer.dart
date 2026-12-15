@@ -21,11 +21,10 @@ class SceneCardRenderer {
     // 1) background: photo (cover-fit) or the app's dark gradient.
     if (scene.imagePath != null && File(scene.imagePath!).existsSync()) {
       final bytes = await File(scene.imagePath!).readAsBytes();
-      final img = await ui.instantiateImageCodec(
-        bytes,
-        targetWidth: 1280,
-      ).then((c) => c.getNextFrame());
-      final src = _coverRect(img.width, img.height);
+      final frame = await ui
+          .instantiateImageCodec(bytes, targetWidth: 1280)
+          .then((c) => c.getNextFrame());
+      final src = _coverRect(frame.image.width, frame.image.height);
       canvas.drawImageRect(
         img.image,
         src.src,
@@ -102,13 +101,13 @@ class SceneCardRenderer {
 
   void _drawCaption(Canvas canvas, String text) {
     final tp = _layoutText(text, 46, w - 160, FontWeight.w700);
-    final y = h - 90 - (tp.height * tp.lineCount) / 2;
+    final y = h - 90 - (tp.height) / 2;
     // shadow/backplate
     final plate = Rect.fromLTWH(
       60,
       y - 22,
       w - 120,
-      tp.height * tp.lineCount + 44,
+      tp.height + 44,
     );
     canvas.drawRRect(
       RRect.fromRectAndRadius(plate, const Radius.circular(20)),
@@ -123,7 +122,7 @@ class SceneCardRenderer {
       text: TextSpan(
         text: text,
         style: TextStyle(
-          color: Colors.white,
+          color: const Color(0xFFFFFFFF),
           fontSize: size,
           fontWeight: weight,
           height: 1.3,

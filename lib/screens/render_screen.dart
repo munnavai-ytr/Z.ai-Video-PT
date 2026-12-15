@@ -102,11 +102,10 @@ class _RenderScreenState extends State<RenderScreen> {
                     ElevatedButton.icon(
                       icon: const Icon(Icons.share),
                       onPressed: () async {
-                        await SharePlus.instance.share(
-                          ShareParams(
-                            files: [XFile(c.lastVideoPath!)],
-                            text: '',
-                          ),
+                        // share_plus 10.x: static Share.shareXFiles
+                        await Share.shareXFiles(
+                          [XFile(c.lastVideoPath!)],
+                          text: '',
                         );
                       },
                       label: Text(s.shr),

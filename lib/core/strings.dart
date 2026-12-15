@@ -95,7 +95,6 @@ class S {
   String get pv => t(previewVoice);
   String get nar => t(narration);
   String get chImg => t(chooseImage);
-  static const placeholder = '';
   String get rmImg => t(removeImage);
   String get dur => t(duration);
   String get tos => t(textOnScreen);

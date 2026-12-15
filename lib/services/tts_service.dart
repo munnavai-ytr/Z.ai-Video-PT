@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_tts/flutter_tts.dart';
@@ -26,7 +25,7 @@ class TtsService {
     _tts.setSpeechRate(s.speechRate);
     _tts.setPitch(s.pitch);
     if (s.voiceName != null && s.voiceName!.isNotEmpty) {
-      _tts.setVoice({'name': s.voiceName});
+      await _tts.setVoice({'name': s.voiceName!});
     }
   }
 
@@ -49,7 +48,8 @@ class TtsService {
         }
       }
     } catch (_) {/* some platforms return voice objects */}
-    await _tts.setLanguage(pick != null ? (pick['locale'] as String) : 'bn-IN');
+    final locale = pick?['locale'] as String? ?? 'bn-IN';
+    await _tts.setLanguage(locale);
     if (pick != null && _settings().voiceName == null) {
       await _tts.setVoice({'name': pick['name']});
     }
