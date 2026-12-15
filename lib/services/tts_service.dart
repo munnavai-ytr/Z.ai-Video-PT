@@ -20,10 +20,10 @@ class TtsService {
   }
 
   /// Applies the user's voice/rate/pitch picks to the engine before use.
-  void _apply() {
+  Future<void> _apply() async {
     final s = _settings();
-    _tts.setSpeechRate(s.speechRate);
-    _tts.setPitch(s.pitch);
+    await _tts.setSpeechRate(s.speechRate);
+    await _tts.setPitch(s.pitch);
     if (s.voiceName != null && s.voiceName!.isNotEmpty) {
       await _tts.setVoice({'name': s.voiceName!});
     }
@@ -34,7 +34,8 @@ class TtsService {
   Future<void> setLanguageFor(String text) async {
     final isBangla = RegExp(r'[\u0980-\u09FF]').hasMatch(text);
     final tag = isBangla ? 'bn' : 'en';
-    final voices = await _tts.getVoices() as List<dynamic>? ?? const [];
+    // getVoices is a getter (no parens!) returning Future<dynamic> List-of-Maps
+    final voices = await _tts.getVoices as List<dynamic>? ?? const <dynamic>[];
     Map? pick;
     try {
       for (final v in voices) {

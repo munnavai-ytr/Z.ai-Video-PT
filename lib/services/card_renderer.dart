@@ -26,7 +26,7 @@ class SceneCardRenderer {
           .then((c) => c.getNextFrame());
       final src = _coverRect(frame.image.width, frame.image.height);
       canvas.drawImageRect(
-        img.image,
+        frame.image,
         src.src,
         src.dst,
         Paint()..filterQuality = FilterQuality.medium,
