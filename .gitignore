@@ -1,0 +1,23 @@
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+.fvm/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+
+# Generated when user runs `flutter create --platforms=android .`
+# (native skeleton is regenerated per-machine; source of truth is lib/ + manifest)
+android/app/.cxx/
+android/local.properties
+ios/Pods/
+ios/.symlinks
+*.lock
+!pubspec.lock
